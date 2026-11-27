@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureGEM™ — Coming Soon</title>
+  <meta name="description" content="PureGEM™ — Goodness Ensured Milk. Clean. Verified. Traceable. Coming soon.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;600&family=Poppins:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* PureGEM palette — FFIN Brand Book v1.0 */
+      --pg-900: #041B22;
+      --pg-800: #0B3D45;
+      --pg-700: #0E5563;
+      --pg-600: #1A7A90;
+      --pg-400: #4AAEC5;
+      --pg-200: #B3E2ED;
+      --pg-100: #E0F5F8;
+      --pg-jade: #18B573;
+      --pg-crystal: #EEF7F8;
+      --gold: #C8A24A;
+
+      --mono: 'DM Mono', 'Courier New', monospace;
+      --sans: 'Outfit', system-ui, sans-serif;
+      --syne: 'Syne', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 32px 16px;
+      overflow: hidden;
+      color: var(--pg-800);
+      font-family: var(--sans);
+      background:
+        radial-gradient(120% 90% at 50% 0%, var(--pg-crystal) 0%, #d6eef3 45%, #b9e1ea 100%);
+    }
+
+    /* Aurora: slow-drifting brand-colour light fields */
+    .aurora {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      filter: blur(70px) saturate(1.2);
+      pointer-events: none;
+    }
+    .aurora i {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.55;
+      animation: drift 22s ease-in-out infinite alternate;
+    }
+    .aurora i:nth-child(1) { width: 46vmax; height: 46vmax; left: 4%;  top: 6%;  background: var(--pg-400); }
+    .aurora i:nth-child(2) { width: 38vmax; height: 38vmax; right: 2%; top: 22%; background: var(--pg-jade); animation-duration: 28s; animation-delay: -6s; }
+    .aurora i:nth-child(3) { width: 32vmax; height: 32vmax; left: 30%; bottom: 0; background: var(--gold); opacity: 0.38; animation-duration: 32s; animation-delay: -12s; }
+    .aurora i:nth-child(4) { width: 28vmax; height: 28vmax; left: -4%; bottom: 8%; background: var(--pg-600); opacity: 0.4; animation-duration: 26s; animation-delay: -3s; }
+    @keyframes drift {
+      from { transform: translate3d(-6%, -4%, 0) scale(1); }
+      to   { transform: translate3d(8%, 6%, 0) scale(1.18); }
+    }
+
+    /* Fine technical grid */
+    .grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(14, 85, 99, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 85, 99, 0.09) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 78%);
+              mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 20%, transparent 78%);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.25rem;
+      width: min(760px, 100%);
+      text-align: center;
+    }
+
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding: clamp(24px, 5vw, 48px) 0;
+    }
+
+    /* Soft light pool so the dark lettering stays crisp without a box */
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: -6% -4%;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4) 55%, transparent 100%);
+      filter: blur(6px);
+    }
+
+    .logo {
+      display: block;
+      width: min(640px, 100%);
+      height: auto;
+      margin: 0 auto;
+      filter: drop-shadow(0 10px 24px rgba(200, 162, 74, 0.28));
+    }
+
+    .rule {
+      height: 1px;
+      width: min(320px, 70%);
+      margin: clamp(22px, 4vw, 34px) auto;
+      background: linear-gradient(90deg, transparent, var(--pg-400), var(--pg-jade), var(--gold), transparent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--syne);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 9vw, 4.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      background: linear-gradient(100deg, var(--pg-800) 0%, var(--pg-600) 30%, var(--pg-jade) 62%, var(--gold) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+              background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: sheen 8s ease-in-out infinite alternate;
+    }
+    @keyframes sheen { to { background-position: 100% 0; } }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      margin-top: 22px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--pg-700);
+    }
+    .pillars span + span::before {
+      content: "◆";
+      margin-right: 14px;
+      color: var(--gold);
+      font-size: 8px;
+      vertical-align: middle;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 16px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--pg-700);
+    }
+    footer span { opacity: 0.85; }
+    footer a { display: block; line-height: 0; transition: transform 0.2s, filter 0.2s; }
+    footer a:hover, footer a:focus-visible { transform: translateY(-2px); filter: drop-shadow(0 6px 10px rgba(24, 181, 115, 0.3)); }
+    footer img { display: block; width: 190px; height: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora i, h1 { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <main>
+    <section class="stage">
+      <svg class="logo" viewBox="0 0 1800 540" role="img" aria-label="PureGEM — Goodness Ensured Milk" xmlns="http://www.w3.org/2000/svg">
+        <image href="logo-mark.webp" x="0" y="30" width="590" height="485"/>
+        <g fill="#1D1306" font-family="'Poppins', 'Outfit', system-ui, sans-serif">
+          <text transform="translate(753 360) rotate(-90)" font-size="126" font-weight="600" textLength="295" lengthAdjust="spacing">PURE</text>
+          <text x="771 1112 1351" y="370" font-size="430" font-weight="600">GEM</text>
+          <text x="1698" y="48" font-size="62" font-weight="700" textLength="89" lengthAdjust="spacing">TM</text>
+          <text x="660" y="480" font-size="80" font-weight="500" textLength="1035" lengthAdjust="spacing">Goodness Ensured Milk</text>
+        </g>
+      </svg>
+      <div class="rule" aria-hidden="true"></div>
+      <h1>coming soon</h1>
+      <div class="pillars">
+        <span>Clean</span><span>Verified</span><span>Traceable</span>
+      </div>
+    </section>
+    <footer>
+      <span>Powered by</span>
+      <a href="https://www.frontrunnerfarms.com/" target="_blank" rel="noopener" aria-label="Frontrunner Farms — A Farmer First Company">
+        <img src="frontrunner-logo.png" alt="Frontrunner Farms — A Farmer First Company">
+      </a>
+    </footer>
+  </main>
+</body>
+</html>
